@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЗДО «Бджілка» — відео виступів</title>
+  <meta name="description" content="Офіційний сайт ЗДО «Бджілка»: відео виступів і свят наших вихованців.">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index">
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ЗДО «Бджілка» — на головну">
+        <!-- Логотип: файл logo.png у тій самій папці. Якщо його немає — показується намальована бджілка. -->
+        <img class="brand-logo" src="logo.png" alt="Логотип ЗДО «Бджілка»" data-fallback="logo-fallback">
+        <svg id="logo-fallback" class="brand-logo-fallback" viewBox="0 0 64 64" hidden aria-hidden="true">
+          <circle cx="32" cy="32" r="31" fill="#FFF4CC"/>
+          <ellipse cx="23" cy="22" rx="10" ry="7" fill="#fff" stroke="#3A2C1E" stroke-width="2.5" transform="rotate(-25 23 22)"/>
+          <ellipse cx="40" cy="21" rx="10" ry="7" fill="#fff" stroke="#3A2C1E" stroke-width="2.5" transform="rotate(25 40 21)"/>
+          <ellipse cx="32" cy="38" rx="15" ry="12.5" fill="#F6B800" stroke="#3A2C1E" stroke-width="2.5"/>
+          <path d="M26 28v20M33 26v24M40 28.5v19" stroke="#3A2C1E" stroke-width="3.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">ЗДО «Бджілка»</span>
+      </a>
+      <nav class="nav" aria-label="Головне меню">
+        <a href="index.html" aria-current="page" class="nav-extra">Головна</a>
+        <a href="#videos">Відео виступів</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== ПЕРШИЙ ЕКРАН ===== -->
+    <section class="hero">
+      <div class="container">
+        <h1>Вітаємо вас на сайті ЗДО «Бджілка»</h1>
+        <p class="hero-sub">Тут зібрані відео свят і виступів наших вихованців — шукайте за назвою чи датою та переглядайте разом із родиною.</p>
+        <div class="hero-media">
+          <!-- Головне фото: файл main_photo.png у тій самій папці. Якщо його немає — показується медовий банер. -->
+          <img src="main_photo.png" alt="ЗДО «Бджілка»" data-fallback="hero-fallback">
+          <div id="hero-fallback" class="hero-fallback" hidden>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <ellipse cx="22" cy="20" rx="11" ry="8" fill="#fff" stroke="#3A2C1E" stroke-width="2.5" transform="rotate(-25 22 20)"/>
+              <ellipse cx="40" cy="19" rx="11" ry="8" fill="#fff" stroke="#3A2C1E" stroke-width="2.5" transform="rotate(25 40 19)"/>
+              <ellipse cx="32" cy="38" rx="17" ry="14" fill="#F6B800" stroke="#3A2C1E" stroke-width="2.5"/>
+              <path d="M25 26.5v23M33 24.5v27M41 27v22" stroke="#3A2C1E" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <span>ЗДО «Бджілка»</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ВІДЕО ВИСТУПІВ ===== -->
+    <section class="section" id="videos">
+      <div class="container">
+        <h2 class="section-title">Відео виступів</h2>
+        <p class="section-lead">Знайдіть потрібне свято за назвою або оберіть дату чи період.</p>
+
+        <form class="filters" id="filters" role="search" autocomplete="off">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label for="q" class="visually-hidden">Пошук виступу</label>
+            <input class="search-input" id="q" type="search" placeholder="Пошук за назвою, групою чи тегом…" enterkeyhint="search">
+          </div>
+
+          <div class="presets" id="presets" aria-label="Швидкий вибір періоду">
+            <button type="button" class="chip" data-preset="all" aria-pressed="false">Усі дати</button>
+            <button type="button" class="chip" data-preset="7d" aria-pressed="false">Останні 7 днів</button>
+            <button type="button" class="chip" data-preset="30d" aria-pressed="false">Останні 30 днів</button>
+            <button type="button" class="chip" data-preset="season" aria-pressed="false">Цей сезон</button>
+            <button type="button" class="chip" data-preset="school" aria-pressed="false">Навчальний рік</button>
+            <button type="button" class="chip" data-preset="year" aria-pressed="false">Цей рік</button>
+          </div>
+
+          <div class="filter-grid">
+            <div class="field field-wide">
+              <label for="f-date">Конкретна дата</label>
+              <input id="f-date" type="date">
+            </div>
+            <div class="field">
+              <label for="f-from">З дати</label>
+              <input id="f-from" type="date">
+            </div>
+            <div class="field">
+              <label for="f-to">По дату</label>
+              <input id="f-to" type="date">
+            </div>
+            <div class="field" id="group-field" hidden>
+              <label for="f-group">Група</label>
+              <select id="f-group"><option value="">Усі групи</option></select>
+            </div>
+            <div class="field">
+              <label for="f-sort">Сортування</label>
+              <select id="f-sort">
+                <option value="new">Спочатку новіші</option>
+                <option value="old">Спочатку старіші</option>
+                <option value="title">За назвою (А–Я)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-ghost" id="reset">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              Скинути
+            </button>
+          </div>
+        </form>
+
+        <div id="messages"></div>
+        <div class="results-bar"><span id="results-info" aria-live="polite"></span></div>
+        <div class="grid" id="grid"></div>
+        <div class="more-wrap"><button type="button" class="btn btn-primary" id="more" hidden>Показати всі виступи</button></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ПІДВАЛ ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>ЗДО «Бджілка»</strong> © <span id="year"></span></span>
+      <a href="#top" onclick="window.scrollTo({top:0});return false;">Нагору ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

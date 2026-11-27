@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Перегляд виступу — ЗДО «Бджілка»</title>
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- Ця сторінка показує один виступ. Який саме — визначає адреса: video.html?v=ID_ВІДЕО -->
+<body data-page="watch">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ЗДО «Бджілка» — на головну">
+        <img class="brand-logo" src="logo.png" alt="Логотип ЗДО «Бджілка»" data-fallback="logo-fallback">
+        <svg id="logo-fallback" class="brand-logo-fallback" viewBox="0 0 64 64" hidden aria-hidden="true">
+          <circle cx="32" cy="32" r="31" fill="#FFF4CC"/>
+          <ellipse cx="23" cy="22" rx="10" ry="7" fill="#fff" stroke="#3A2C1E" stroke-width="2.5" transform="rotate(-25 23 22)"/>
+          <ellipse cx="40" cy="21" rx="10" ry="7" fill="#fff" stroke="#3A2C1E" stroke-width="2.5" transform="rotate(25 40 21)"/>
+          <ellipse cx="32" cy="38" rx="15" ry="12.5" fill="#F6B800" stroke="#3A2C1E" stroke-width="2.5"/>
+          <path d="M26 28v20M33 26v24M40 28.5v19" stroke="#3A2C1E" stroke-width="3.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">ЗДО «Бджілка»</span>
+      </a>
+      <nav class="nav" aria-label="Головне меню">
+        <a href="index.html" class="nav-extra">Головна</a>
+        <a href="index.html#videos">Відео виступів</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="watch">
+    <div class="container">
+      <a class="back-link" id="back-link" href="index.html#videos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Назад до списку
+      </a>
+
+      <div id="watch-root">
+        <div class="watch-head"><p class="watch-date">Завантаження…</p></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>ЗДО «Бджілка»</strong> © <span id="year"></span></span>
+      <a href="index.html">На головну</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
