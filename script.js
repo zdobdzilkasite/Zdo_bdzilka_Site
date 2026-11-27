@@ -126,13 +126,12 @@
       }
       var date = parseDate(dateRaw);
       if (!date && dateRaw) warnings.push('Рядок ' + n + ' («' + title + '»): не вдалося розпізнати дату «' + dateRaw + '». Виступ показано без дати.');
-      var tags = (parts[4] || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      var tags = (parts[3] || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
       videos.push({
         id: id,
         title: title || 'Без назви',
         date: date,
         dateLabel: formatDate(date),
-        group: parts[3] || '',
         tags: tags,
         order: videos.length
       });
@@ -194,9 +193,8 @@
 
   function cardHtml(v) {
     var badges = '';
-    if (v.group || v.tags.length) {
+    if (v.tags.length) {
       badges = '<div class="badges">' +
-        (v.group ? '<span class="badge">' + esc(v.group) + '</span>' : '') +
         v.tags.map(function (t) { return '<span class="badge tag">#' + esc(t) + '</span>'; }).join('') + '</div>';
     }
     return '<a class="card" href="video.html?v=' + encodeURIComponent(v.id) + '" aria-label="Переглянути: ' + esc(v.title) + '">' +
@@ -244,7 +242,7 @@
   function initIndex() {
     var els = {
       q: $('#q'), date: $('#f-date'), from: $('#f-from'), to: $('#f-to'),
-      sort: $('#f-sort'), group: $('#f-group'), groupField: $('#group-field'),
+      sort: $('#f-sort'),
       reset: $('#reset'), presets: $('#presets'), grid: $('#grid'),
       info: $('#results-info'), more: $('#more'), messages: $('#messages'), filters: $('#filters')
     };
@@ -276,14 +274,14 @@
     function readState() {
       return {
         q: els.q.value.trim(), date: els.date.value, from: els.from.value, to: els.to.value,
-        sort: els.sort.value, group: els.group.value, preset: preset
+        sort: els.sort.value, preset: preset
       };
     }
-    function isFiltering(s) { return !!(s.q || s.date || s.from || s.to || s.group); }
+    function isFiltering(s) { return !!(s.q || s.date || s.from || s.to); }
 
     function syncUrl(s) {
       var p = new URLSearchParams();
-      ['q', 'date', 'from', 'to', 'group', 'preset'].forEach(function (k) { if (s[k]) p.set(k, s[k]); });
+      ['q', 'date', 'from', 'to', 'preset'].forEach(function (k) { if (s[k]) p.set(k, s[k]); });
       if (s.sort && s.sort !== 'new') p.set('sort', s.sort);
       if (showAll) p.set('all', '1');
       var qs = p.toString();
@@ -307,10 +305,9 @@
 
       var list = all.filter(function (v) {
         if (words.length) {
-          var hay = norm([v.title, v.group, v.tags.join(' '), v.dateLabel].join(' '));
+          var hay = norm([v.title, v.tags.join(' '), v.dateLabel].join(' '));
           for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) === -1) return false;
         }
-        if (s.group && v.group !== s.group) return false;
         if (exact) return !!v.date && v.date.getTime() === exact.getTime();
         if (from && (!v.date || v.date < from)) return false;
         if (to && (!v.date || v.date > to)) return false;
@@ -354,7 +351,6 @@
       el.addEventListener('change', function () { preset = ''; if (el.value) els.date.value = ''; render(); });
     });
     els.sort.addEventListener('change', render);
-    els.group.addEventListener('change', render);
     els.presets.addEventListener('click', function (e) {
       var b = e.target.closest('[data-preset]');
       if (!b) return;
@@ -370,7 +366,7 @@
     });
     els.reset.addEventListener('click', function () {
       els.q.value = ''; els.date.value = ''; els.from.value = ''; els.to.value = '';
-      els.sort.value = 'new'; els.group.value = ''; preset = ''; showAll = false;
+      els.sort.value = 'new'; preset = ''; showAll = false;
       render();
     });
     els.more.addEventListener('click', function () { showAll = true; render(); });
@@ -390,24 +386,15 @@
         var r = presetRange(preset);
         els.from.value = toISO(r[0]); els.to.value = toISO(r[1]);
       } else preset = '';
-      return p.get('group') || '';
+      return;
     }
-    var wantedGroup = restoreFromUrl();
+    restoreFromUrl();
 
     els.grid.innerHTML = new Array(6).join('<div class="skeleton"></div>');
 
     loadVideos().then(function (res) {
       all = res.videos;
       els.messages.innerHTML = warningsHtml(res.warnings);
-      var groups = [];
-      all.forEach(function (v) { if (v.group && groups.indexOf(v.group) === -1) groups.push(v.group); });
-      groups.sort(function (a, b) { return a.localeCompare(b, 'uk'); });
-      if (groups.length) {
-        els.group.innerHTML = '<option value="">Усі групи</option>' +
-          groups.map(function (g) { return '<option>' + esc(g) + '</option>'; }).join('');
-        els.group.value = groups.indexOf(wantedGroup) !== -1 ? wantedGroup : '';
-        els.groupField.hidden = false;
-      }
       render();
     }).catch(function (err) {
       els.grid.innerHTML = '';
@@ -441,7 +428,7 @@
       }
 
       document.title = video.title + ' — ЗДО «Бджілка»';
-      var badges = video.group ? '<div class="watch-meta"><span class="badge">' + esc(video.group) + '</span></div>' : '';
+      var badges = '';
       root.innerHTML =
         '<header class="watch-head"><h1 class="watch-title">' + esc(video.title) + '</h1>' +
         '<p class="watch-date">' + esc(video.dateLabel) + '</p>' + badges + '</header>' +
